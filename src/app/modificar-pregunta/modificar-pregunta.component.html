@@ -1,0 +1,63 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-info">
+                <div class="card-header bg-info text-dark">
+                    <h4 class="mb-0">Modificar Registro de Pregunta</h4>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="formularioPregunta" (ngSubmit)="procesarFormulario()">
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Texto del Enunciado</label>
+                            <input type="text" class="form-control" 
+                                   [class.is-invalid]="formularioPregunta.get('enunciado')?.invalid && formularioPregunta.get('enunciado')?.touched"
+                                   formControlName="enunciado">
+                            @if (formularioPregunta.get('enunciado')?.invalid && formularioPregunta.get('enunciado')?.touched) {
+                                <div class="invalid-feedback">Este campo no puede estar vacío.</div>
+                            }
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">Número de Orden</label>
+                                <input type="number" class="form-control" 
+                                       [class.is-invalid]="formularioPregunta.get('orden')?.invalid && formularioPregunta.get('orden')?.touched"
+                                       formControlName="orden">
+                                @if (formularioPregunta.get('orden')?.invalid && formularioPregunta.get('orden')?.touched) {
+                                    <div class="invalid-feedback">Ingrese un orden válido.</div>
+                                }
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">Peso / Valor</label>
+                                <input type="number" class="form-control" step="0.1"
+                                       [class.is-invalid]="formularioPregunta.get('peso')?.invalid && formularioPregunta.get('peso')?.touched"
+                                       formControlName="peso">
+                                @if (formularioPregunta.get('peso')?.invalid && formularioPregunta.get('peso')?.touched) {
+                                    <div class="invalid-feedback">Ingrese un peso válido.</div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Descripción Detallada</label>
+                            <textarea class="form-control" rows="4"
+                                      [class.is-invalid]="formularioPregunta.get('descripcion')?.invalid && formularioPregunta.get('descripcion')?.touched"
+                                      formControlName="descripcion"></textarea>
+                            @if (formularioPregunta.get('descripcion')?.invalid && formularioPregunta.get('descripcion')?.touched) {
+                                <div class="invalid-feedback">Debe proveer una descripción.</div>
+                            }
+                        </div>
+
+                        <hr>
+                        <div class="text-end">
+                            <a routerLink="/lista" class="btn btn-light me-2">Volver al inicio</a>
+                            <button type="submit" class="btn btn-info px-4" [disabled]="formularioPregunta.invalid">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
